@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style_weather.css" />
+    <title>Мультимедійна сторінка з картою</title>
+  </head>
+  <body>
+    <div class="container">
+      <!-- Секція з картою -->
+      <section id="panorama-section">
+        <h1 style="text-align: center">Мультимедійна сторінка з картою</h1>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!1m14!1m12!1m3!1d60975.01041641015!2d35.12268802004415!3d47.828596349888905!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!5e1!3m2!1suk!2sua!4v1760625705322!5m2!1suk!2sua"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </section>
+
+      <!-- Секція з панорамою -->
+      <section id="panorama-section">
+        <h2>Панорамний перегляд</h2>
+        <iframe
+          src="https://www.google.com/maps/embed?pb=!4v1760625949183!6m8!1m7!1sCAoSF0NJSE0wb2dLRUlDQWdJRHEtZnVBakFF!2m2!1d47.82730799991337!2d35.06449500216198!3f204.6391819076875!4f3.1760246584703964!5f0.4551190402969991"
+          width="600"
+          height="450"
+          style="border: 0"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+        ></iframe>
+      </section>
+
+      <!-- Секція з відео -->
+      <section id="video-section">
+        <h2>Відео з YouTube</h2>
+        <div class="video-container">
+          <iframe
+            src="https://www.youtube.com/embed/UNk-fMh1c60?si=7Myatha7m7F07JqZ"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          >
+          </iframe>
+        </div>
+      </section>
+
+      <section id="audio-section">
+        <h2>Аудіо плеєр</h2>
+        <audio class="audio-player" controls>
+          <!-- Додайте своє аудіо -->
+          <source src="shrek.mp3" type="audio/mpeg" />
+          Ваш браузер не підтримує аудіо елемент.
+        </audio>
+      </section>
+
+      <!-- Секція з соціальними мережами -->
+
+
+        <div class="container">
+          <!-- Соціальні мережі -->
+          <div class="section">
+            <h2>Мої Соціальні Мережі</h2>
+            <div class="social-grid">
+              <a
+                href="https://facebook.com"
+                class="social-btn facebook"
+                target="_blank"
+              >
+                <div class="social-icon">📘</div>
+                <span>Facebook</span>
+              </a>
+              <a
+                href="https://instagram.com"
+                class="social-btn instagram"
+                target="_blank"
+              >
+                <div class="social-icon">📷</div>
+                <span>Instagram</span>
+              </a>
+              <a
+                href="https://t.me"
+                class="social-btn telegram"
+                target="_blank"
+              >
+                <div class="social-icon">✈️</div>
+                <span>Telegram</span>
+              </a>
+              <a
+                href="https://twitter.com"
+                class="social-btn twitter"
+                target="_blank"
+              >
+                <div class="social-icon">🐦</div>
+                <span>Twitter</span>
+              </a>
+              <a
+                href="https://youtube.com"
+                class="social-btn youtube"
+                target="_blank"
+              >
+                <div class="social-icon">▶️</div>
+                <span>YouTube</span>
+              </a>
+              <a
+                href="https://tiktok.com"
+                class="social-btn tiktok"
+                target="_blank"
+              >
+                <div class="social-icon">🎵</div>
+                <span>TikTok</span>
+              </a>
+            </div>
+          </div>
+
+        <div class="section">
+            <h2>Останні Пости</h2>
+            <div class="instagram-container">       
+        <iframe class="instagram-media instagram-media-rendered" id="instagram-embed-0" src="https://www.instagram.com/p/DPf_x6aDAmS/embed/?cr=1&amp;v=14&amp;rd=https%3A%2F%2Fhostforlabweb.great-site.net&amp;rp=%2F#%7B%22ci%22%3A0%2C%22os%22%3A537.3999999994412%2C%22ls%22%3A240.5%2C%22le%22%3A526.5999999996275%7D" allowtransparency="true" allowfullscreen="true" frameborder="0" height="643" data-instgrm-payload-id="instagram-media-payload-0" scrolling="no" style="background-color: white; border-radius: 3px; border: 1px solid rgb(219, 219, 219); box-shadow: none; display: block; margin: 0px 0px 12px; min-width: 326px; padding: 0px;"></iframe>
+        </div>
+      </div>
+
+          <!-- Погода -->
+          <div class="section">
+            <h2>Погода в Запоріжжі</h2>
+            <div id="weather" class="weather-container">
+              <div class="loading">⏳ Завантаження...</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <script src="script.js"></script>
+
+    <!-- Підключення Google Maps API (замініть YOUR_API_KEY на свій ключ) -->
+    <script
+      async
+      defer
+      src="https://maps.googleapis.com/maps/api/js?key=YOUR_API_KEY&callback=initMap&libraries=places"
+    ></script>
+
+    <!-- Підключення Facebook SDK (для інформера) -->
+    <div id="fb-root"></div>
+    <script
+      async
+      defer
+      crossorigin="anonymous"
+      src="https://connect.facebook.net/uk_UA/sdk.js#xfbml=1&version=v12.0"
+    ></script>
+  </body>
+</html>
